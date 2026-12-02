@@ -377,3 +377,9 @@
 2026-12-02 12:02:08,648 [INFO] Saved 21 upcoming events across 21 symbols to /home/runner/work/project-shadow-automation/project-shadow-automation/site/data/events.xlsx
 2026-12-02 12:02:08,648 [INFO] === NSE event calendar fetch finished ===
 
+2026-12-02 14:06:07,586 [INFO] === NSE event calendar fetch started ===
+2026-12-02 14:06:08,454 [INFO] Attempt 1: GET https://www.nseindia.com/api/event-calendar -> HTTP 200 | content-type=application/json; charset=utf-8 | content-encoding=gzip | 6096 bytes
+2026-12-02 14:06:08,455 [INFO] Received 23 raw event rows. Columns: ['symbol', 'company', 'purpose', 'bm_desc', 'date']
+2026-12-02 14:06:08,526 [INFO] Saved 23 upcoming events across 23 symbols to /home/runner/work/project-shadow-automation/project-shadow-automation/site/data/events.xlsx
+2026-12-02 14:06:08,526 [INFO] === NSE event calendar fetch finished ===
+
