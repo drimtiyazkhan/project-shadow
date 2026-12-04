@@ -413,3 +413,9 @@ Traceback (most recent call last):
   File "/home/runner/work/project-shadow-automation/project-shadow-automation/scripts/fetch_nse_events.py", line 95, in fetch_raw_events
     raise RuntimeError(f"NSE event calendar fetch failed after {max_attempts} attempts: {last_err}")
 RuntimeError: NSE event calendar fetch failed after 3 attempts: 403 Client Error: Forbidden for url: https://www.nseindia.in/api/event-calendar?index=equities
+2026-12-04 21:39:58,577 [INFO] === NSE event calendar fetch started ===
+2026-12-04 21:39:59,157 [INFO] Attempt 1: GET https://www.nseindia.com/api/event-calendar -> HTTP 200 | content-type=application/json; charset=utf-8 | content-encoding=gzip | 4109 bytes
+2026-12-04 21:39:59,158 [INFO] Received 15 raw event rows. Columns: ['symbol', 'company', 'purpose', 'bm_desc', 'date']
+2026-12-04 21:39:59,295 [INFO] Saved 15 upcoming events across 15 symbols to /home/runner/work/project-shadow-automation/project-shadow-automation/site/data/events.xlsx
+2026-12-04 21:39:59,295 [INFO] === NSE event calendar fetch finished ===
+
