@@ -419,3 +419,9 @@ RuntimeError: NSE event calendar fetch failed after 3 attempts: 403 Client Error
 2026-12-04 21:39:59,295 [INFO] Saved 15 upcoming events across 15 symbols to /home/runner/work/project-shadow-automation/project-shadow-automation/site/data/events.xlsx
 2026-12-04 21:39:59,295 [INFO] === NSE event calendar fetch finished ===
 
+2026-12-04 23:30:58,180 [INFO] === NSE event calendar fetch started ===
+2026-12-04 23:30:58,710 [INFO] Attempt 1: GET https://www.nseindia.com/api/event-calendar -> HTTP 200 | content-type=application/json; charset=utf-8 | content-encoding=gzip | 4109 bytes
+2026-12-04 23:30:58,711 [INFO] Received 15 raw event rows. Columns: ['symbol', 'company', 'purpose', 'bm_desc', 'date']
+2026-12-04 23:30:58,880 [INFO] Saved 15 upcoming events across 15 symbols to /home/runner/work/project-shadow-automation/project-shadow-automation/site/data/events.xlsx
+2026-12-04 23:30:58,880 [INFO] === NSE event calendar fetch finished ===
+
