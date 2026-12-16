@@ -1646,3 +1646,11 @@ ValueError: [existing activity_2026.xlsx] Unexpected format — missing fields: 
 2026-12-16 21:52:59,386 [WARNING] Gave up after 1 attempts — NSE's file still doesn't show today's date. This is expected on weekends/holidays. If it's a trading day, check https://nsearchives.nseindia.com/content/equities/bulk.csv manually.
 2026-12-16 21:52:59,386 [INFO] === Bulk deal fetch run finished ===
 
+2026-12-16 23:10:31,934 [INFO] === Bulk deal fetch run started (2026-12-17T04:40:31.934390+05:30 IST) ===
+2026-12-16 23:10:32,911 [INFO] GET https://nsearchives.nseindia.com/content/equities/bulk.csv -> HTTP 200 (18119 bytes)
+2026-12-16 23:10:32,936 [INFO] Parsed 193 rows from NSE's archive file
+2026-12-16 23:10:32,936 [INFO] Most recent date present in the fetched file: 2026-12-16 (today is 2026-12-17)
+2026-12-16 23:10:45,653 [INFO] Year 2026: no new rows (all 193 already recorded)
+2026-12-16 23:10:45,658 [WARNING] Gave up after 1 attempts — NSE's file still doesn't show today's date. This is expected on weekends/holidays. If it's a trading day, check https://nsearchives.nseindia.com/content/equities/bulk.csv manually.
+2026-12-16 23:10:45,658 [INFO] === Bulk deal fetch run finished ===
+
