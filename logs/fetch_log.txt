@@ -1654,3 +1654,12 @@ ValueError: [existing activity_2026.xlsx] Unexpected format — missing fields: 
 2026-12-16 23:10:45,658 [WARNING] Gave up after 1 attempts — NSE's file still doesn't show today's date. This is expected on weekends/holidays. If it's a trading day, check https://nsearchives.nseindia.com/content/equities/bulk.csv manually.
 2026-12-16 23:10:45,658 [INFO] === Bulk deal fetch run finished ===
 
+2026-12-17 18:35:01,983 [INFO] === Bulk deal fetch run started (2026-12-18T00:05:01.983426+05:30 IST) ===
+2026-12-17 18:35:04,255 [INFO] GET https://nsearchives.nseindia.com/content/equities/bulk.csv -> HTTP 200 (14394 bytes)
+2026-12-17 18:35:04,270 [INFO] Parsed 154 rows from NSE's archive file
+2026-12-17 18:35:04,270 [INFO] Most recent date present in the fetched file: 2026-12-17 (today is 2026-12-18)
+2026-12-17 18:35:17,302 [INFO] Saved 29354 total rows to /home/runner/work/project-shadow-automation/project-shadow-automation/site/data/activity_2026.xlsx
+2026-12-17 18:35:17,303 [INFO] Year 2026: added 154 new rows
+2026-12-17 18:35:17,308 [WARNING] Gave up after 1 attempts — NSE's file still doesn't show today's date. This is expected on weekends/holidays. If it's a trading day, check https://nsearchives.nseindia.com/content/equities/bulk.csv manually.
+2026-12-17 18:35:17,309 [INFO] === Bulk deal fetch run finished ===
+
