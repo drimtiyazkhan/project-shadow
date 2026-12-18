@@ -1,7 +1,7 @@
 //@version=5
 indicator("Project Shadow - Operator Activity (Trailing 1M Sample)", overlay=true, max_labels_count=500)
 
-// SAMPLE VERSION — trailing 1 month: 18 Nov 2026 to 17 Dec 2026
+// SAMPLE VERSION — trailing 1 month: 19 Nov 2026 to 18 Dec 2026
 // Tracks bulk-deal activity by the 12 operator-linked accounts we track.
 // Includes quantity + trade price detail per account per deal.
 // This sample regenerates automatically every day from live data.
@@ -33,7 +33,7 @@ load_1() =>
     map.put(_m, "APLAPOLLO:20261217", "Graviton Research Capital LLP@1837567.0@1644.07@1828281.0@1644.48")
     map.put(_m, "ARIS:20261125", "Microcurves Trading Private Limited@455390.0@188.64@455390.0@188.79|HRTI Private Limited@510718.0@183.7@519902.0@183.62|Junomoneta Finsol Private Limited@477628.0@186.13@484471.0@186.28|QE Securities LLP@789656.0@183.43@808010.0@182.96")
     map.put(_m, "ARROWGREEN:20261216", "Microcurves Trading Private Limited@90042.0@774.54@90042.0@774.6|Elixir Wealth Management Private Limited@85048.0@770.99@77926.0@774.17|NK Securities Research Private Limited@236960.0@758.64@236960.0@759.22|Junomoneta Finsol Private Limited@111623.0@757.85@111623.0@758.62")
-    map.put(_m, "ASHOKA:20261118", "HRTI Private Limited@1668478.0@114.03@1627885.0@113.92|QE Securities LLP@1590733.0@113.69@1537871.0@114.02")
+    map.put(_m, "ATOMBERG:20261218", "Microcurves Trading Private Limited@5072404.0@178.48@5072022.0@178.7")
     map.put(_m, "AURIONPRO:20261208", "Microcurves Trading Private Limited@400800.0@639.45@400800.0@639.93|Junomoneta Finsol Private Limited@404356.0@636.29@403501.0@636.48")
     map.put(_m, "AURIONPRO:20261209", "Microcurves Trading Private Limited@384700.0@700.54@384700.0@701.12|QE Securities LLP@471154.0@701.06@470526.0@701.1")
     map.put(_m, "AVANTIFEED:20261214", "Microcurves Trading Private Limited@957185.0@804.55@957185.0@805.03|NK Securities Research Private Limited@831058.0@805.73@831058.0@806.06")
@@ -42,9 +42,9 @@ load_1() =>
     map.put(_m, "BAJAJHCARE:20261215", "Microcurves Trading Private Limited@401168.0@404.32@401966.0@404.57|Junomoneta Finsol Private Limited@214793.0@404.37@214055.0@404.64|QE Securities LLP@278365.0@404.96@277525.0@403.38")
     map.put(_m, "BAJAJHCARE:20261216", "Microcurves Trading Private Limited@1158638.0@457.58@1158638.0@457.76|HRTI Private Limited@342001.0@453.04@329875.0@452.24|NK Securities Research Private Limited@345482.0@457.75@345482.0@457.99|Junomoneta Finsol Private Limited@589346.0@456.56@590127.0@456.73|QE Securities LLP@848221.0@455.14@865866.0@454.25")
     map.put(_m, "BAJAJHCARE:20261217", "QE Securities LLP@161410.0@463.52@169033.0@463.73")
+    map.put(_m, "BAJAJHCARE:20261218", "QE Securities LLP@216970.0@477.19@218212.0@477.77")
     map.put(_m, "BLEL:20261201", "QE Securities LLP@225497.0@414.18@226176.0@416.12")
     map.put(_m, "BLKASHYAP:20261119", "Microcurves Trading Private Limited@5324675.0@58.77@5324675.0@58.86|NK Securities Research Private Limited@2681433.0@58.82@2681433.0@58.86|Junomoneta Finsol Private Limited@3065227.0@58.74@3066791.0@58.79|QE Securities LLP@2880156.0@58.52@2907507.0@58.74")
-    map.put(_m, "BLSPOLY:20261118", "Microcurves Trading Private Limited@608887.0@279.89@608887.0@280.07|Elixir Wealth Management Private Limited@867700.0@279.37@860000.0@279.92|HRTI Private Limited@781926.0@279.91@916128.0@279.98|Jump Trading Financial India Private Limited@502488.0@279.27@502488.0@280.29|NK Securities Research Private Limited@491808.0@280.41@491808.0@280.54|Junomoneta Finsol Private Limited@761214.0@279.92@766812.0@280.16|QE Securities LLP@794710.0@279.96@789997.0@280.0")
     map.put(_m, "BLSPOLY:20261119", "Microcurves Trading Private Limited@1382772.0@290.84@1382772.0@291.19|Elixir Wealth Management Private Limited@689425.0@292.33@678389.0@293.4|HRTI Private Limited@1144306.0@289.97@1132248.0@291.27|Jump Trading Financial India Private Limited@1367811.0@291.01@1367811.0@292.26|NK Securities Research Private Limited@584488.0@295.82@584488.0@295.99|Junomoneta Finsol Private Limited@1076321.0@291.84@1077941.0@291.98|QE Securities LLP@2939359.0@291.57@2934910.0@291.96")
     map.put(_m, "BLSPOLY:20261120", "Elixir Wealth Management Private Limited@313269.0@274.84@334250.0@275.35|HRTI Private Limited@620351.0@270.82@760754.0@273.25|Jump Trading Financial India Private Limited@612007.0@272.23@612007.0@276.12|QE Securities LLP@1071662.0@272.55@1036778.0@273.76")
     true
@@ -84,7 +84,6 @@ load_2() =>
 
 load_3() =>
     map.put(_m, "EPACKPEB:20261210", "Microcurves Trading Private Limited@2792698.0@227.67@2792698.0@227.76|Elixir Wealth Management Private Limited@1254129.0@227.36@1220091.0@228.52|HRTI Private Limited@2101128.0@227.01@1963123.0@227.26|NK Securities Research Private Limited@1234133.0@227.32@1234133.0@227.42|Musigma Securities@1424242.0@227.39@1424242.0@227.41|Junomoneta Finsol Private Limited@1919028.0@227.31@1921057.0@227.42|QE Securities LLP@1183612.0@227.26@1200388.0@227.0")
-    map.put(_m, "FAZE3Q:20261118", "NK Securities Research Private Limited@133117.0@653.95@133117.0@654.55")
     map.put(_m, "FAZE3Q:20261211", "Microcurves Trading Private Limited@327770.0@660.26@327770.0@660.66|HRTI Private Limited@150858.0@645.88@159144.0@648.95|Junomoneta Finsol Private Limited@261959.0@655.26@260254.0@655.51")
     map.put(_m, "FOODLINK:20261203", "Microcurves Trading Private Limited@373932.0@195.11@373932.0@195.43|NK Securities Research Private Limited@429336.0@195.37@429336.0@195.5")
     map.put(_m, "GALAPREC:20261215", "Microcurves Trading Private Limited@235078.0@1371.22@235078.0@1371.44|NK Securities Research Private Limited@76444.0@1368.4@76444.0@1369.25|Junomoneta Finsol Private Limited@159157.0@1356.13@159101.0@1357.13|QE Securities LLP@61745.0@1343.24@65960.0@1356.04")
@@ -93,7 +92,6 @@ load_3() =>
     map.put(_m, "GLASSWALL:20261210", "Microcurves Trading Private Limited@1481540.0@287.09@1481540.0@287.38|HRTI Private Limited@525365.0@282.87@460451.0@284.83|NK Securities Research Private Limited@750715.0@290.7@750715.0@290.8|Junomoneta Finsol Private Limited@809075.0@286.16@809675.0@286.33|QE Securities LLP@781195.0@283.71@780245.0@284.96")
     map.put(_m, "GLOBUSSPR:20261119", "Microcurves Trading Private Limited@184885.0@799.95@184885.0@800.78|Junomoneta Finsol Private Limited@172464.0@793.27@172699.0@793.82")
     map.put(_m, "GOLDIAM:20261215", "Microcurves Trading Private Limited@1192114.0@308.01@1192114.0@308.11|QE Securities LLP@876630.0@307.89@872546.0@306.74")
-    map.put(_m, "GREAVESCOT:20261118", "QE Securities LLP@1540816.0@261.79@1528098.0@261.36")
     map.put(_m, "GREAVESCOT:20261125", "HRTI Private Limited@2151749.0@304.95@2082973.0@305.38|QE Securities LLP@1780246.0@303.78@1851677.0@304.97")
     map.put(_m, "GREAVESCOT:20261126", "HRTI Private Limited@1502711.0@320.83@1497474.0@321.79|QE Securities LLP@2228252.0@321.16@2252274.0@320.91")
     map.put(_m, "GRMOVER:20261216", "Microcurves Trading Private Limited@1647535.0@81.46@1647535.0@81.52")
@@ -106,21 +104,21 @@ load_3() =>
     map.put(_m, "HIKAL:20261211", "Microcurves Trading Private Limited@1109588.0@259.15@1109588.0@259.32|Musigma Securities@700730.0@260.01@700730.0@260.09|Junomoneta Finsol Private Limited@1264423.0@258.88@1262315.0@259.08|QE Securities LLP@748117.0@257.67@771578.0@258.6")
     map.put(_m, "HIMATSEIDE:20261210", "Microcurves Trading Private Limited@1660336.0@69.81@1660336.0@69.83|Junomoneta Finsol Private Limited@1898658.0@69.6@1899139.0@69.64|QE Securities LLP@1084724.0@69.01@1117340.0@69.65")
     map.put(_m, "HIMATSEIDE:20261217", "Microcurves Trading Private Limited@2027822.0@74.9@2027822.0@74.98|HRTI Private Limited@1309681.0@73.27@997883.0@73.03|Junomoneta Finsol Private Limited@1029244.0@74.37@1031542.0@74.45|QE Securities LLP@1269840.0@73.73@1352106.0@74.12")
-    map.put(_m, "HINDOILEXP:20261118", "HRTI Private Limited@642055.0@228.9@711400.0@229.6")
     map.put(_m, "HITECH:20261123", "QE Securities LLP@1008057.0@85.48@1052577.0@85.99")
     map.put(_m, "HMAAGRO:20261120", "Microcurves Trading Private Limited@5135411.0@33.29@5135411.0@33.31|NK Securities Research Private Limited@3211389.0@33.19@3211389.0@33.21|Junomoneta Finsol Private Limited@4880262.0@33.16@4887084.0@33.19|QE Securities LLP@2988190.0@33.0@3076350.0@32.68")
     map.put(_m, "HMAAGRO:20261123", "Microcurves Trading Private Limited@5209491.0@37.96@5209491.0@37.97|HRTI Private Limited@3951846.0@37.84@3999229.0@37.83|Junomoneta Finsol Private Limited@4099601.0@37.85@4095454.0@37.88|QE Securities LLP@3968561.0@37.23@4175255.0@37.6")
     map.put(_m, "HMAAGRO:20261125", "HRTI Private Limited@2466169.0@42.1@2646069.0@41.87")
     map.put(_m, "HMAAGRO:20261126", "HRTI Private Limited@2760204.0@45.45@2993810.0@45.39")
     map.put(_m, "HMAAGRO:20261127", "HRTI Private Limited@3633899.0@45.86@3079945.0@46.52|QE Securities LLP@3751711.0@45.49@3776373.0@45.89")
-    true
-
-load_4() =>
     map.put(_m, "HMAAGRO:20261130", "Microcurves Trading Private Limited@7032771.0@41.59@7032771.0@41.65|HRTI Private Limited@9825387.0@41.11@10011720.0@41.48|NK Securities Research Private Limited@3630178.0@41.97@3630220.0@42.0|Junomoneta Finsol Private Limited@6220374.0@41.49@6224404.0@41.51|QE Securities LLP@7675269.0@41.21@7783087.0@41.4")
     map.put(_m, "HMAAGRO:20261201", "HRTI Private Limited@2699834.0@41.35@2761771.0@41.39")
     map.put(_m, "HPL:20261211", "Microcurves Trading Private Limited@1826961.0@321.67@1826961.0@321.81|Elixir Wealth Management Private Limited@666250.0@321.27@660178.0@322.11|NK Securities Research Private Limited@879021.0@316.81@879021.0@316.97|Junomoneta Finsol Private Limited@870566.0@320.55@870579.0@320.66|QE Securities LLP@1125953.0@319.25@1134623.0@319.1")
+    true
+
+load_4() =>
     map.put(_m, "HPL:20261216", "Microcurves Trading Private Limited@907765.0@322.48@907765.0@322.8|Elixir Wealth Management Private Limited@499630.0@323.48@475630.0@324.18|HRTI Private Limited@878934.0@319.73@931823.0@319.44|NK Securities Research Private Limited@329062.0@320.41@329062.0@320.58|Junomoneta Finsol Private Limited@655506.0@321.96@653341.0@322.15|QE Securities LLP@670283.0@320.23@670870.0@318.82")
     map.put(_m, "HTEL:20261215", "Microcurves Trading Private Limited@678431.0@75.09@678431.0@75.16")
+    map.put(_m, "HTEL:20261218", "Microcurves Trading Private Limited@1577673.0@80.27@1577673.0@80.33|Junomoneta Finsol Private Limited@538893.0@80.33@543588.0@80.4|QE Securities LLP@719311.0@80.02@735054.0@79.86")
     map.put(_m, "HUBTOWN:20261125", "Microcurves Trading Private Limited@877980.0@195.57@877980.0@195.71|Junomoneta Finsol Private Limited@1017426.0@194.97@1017154.0@195.11|QE Securities LLP@801838.0@194.08@819748.0@194.55")
     map.put(_m, "HUBTOWN:20261126", "Junomoneta Finsol Private Limited@1013506.0@202.78@924930.0@204.0|QE Securities LLP@1422199.0@205.19@1454300.0@204.02")
     map.put(_m, "HUBTOWN:20261127", "QE Securities LLP@863554.0@214.79@851697.0@214.84")
@@ -132,7 +130,6 @@ load_4() =>
     map.put(_m, "INDIAGLYCO:20261123", "Microcurves Trading Private Limited@679982.0@295.01@679982.0@295.23|NK Securities Research Private Limited@460057.0@295.6@460057.0@295.77|Junomoneta Finsol Private Limited@611940.0@295.04@607117.0@295.12")
     map.put(_m, "INDNIPPON:20261202", "Microcurves Trading Private Limited@233182.0@1310.31@233182.0@1312.0|NK Securities Research Private Limited@152731.0@1310.65@152731.0@1311.5|Junomoneta Finsol Private Limited@154838.0@1309.57@155446.0@1310.63")
     map.put(_m, "INDOBORAX:20261208", "Microcurves Trading Private Limited@172103.0@425.1@172103.0@425.43|Junomoneta Finsol Private Limited@185003.0@425.01@184178.0@425.33")
-    map.put(_m, "INDOCO:20261118", "NK Securities Research Private Limited@1098153.0@248.9@1098153.0@249.02|Junomoneta Finsol Private Limited@743473.0@247.69@735777.0@247.86|QE Securities LLP@787498.0@248.24@792319.0@249.16")
     map.put(_m, "IPL:20261119", "NK Securities Research Private Limited@1403461.0@125.34@1403461.0@125.45")
     map.put(_m, "IVALUE:20261204", "Microcurves Trading Private Limited@614810.0@260.26@614810.0@260.29|NK Securities Research Private Limited@304491.0@261.68@304491.0@261.81|Junomoneta Finsol Private Limited@563946.0@257.63@556879.0@257.82|QE Securities LLP@420832.0@261.56@421113.0@259.45")
     map.put(_m, "IVALUE:20261207", "QE Securities LLP@371393.0@253.54@367712.0@252.94")
@@ -144,13 +141,14 @@ load_4() =>
     map.put(_m, "IVALUE:20261217", "HRTI Private Limited@294963.0@293.47@315476.0@294.29")
     map.put(_m, "JAGRAN:20261127", "Microcurves Trading Private Limited@3715121.0@68.44@3715121.0@68.48|NK Securities Research Private Limited@1730806.0@68.95@1730806.0@69.0|QE Securities LLP@1343400.0@68.42@1350815.0@69.23")
     map.put(_m, "JAIBALAJI:20261217", "Microcurves Trading Private Limited@4804838.0@71.51@4804838.0@71.56")
+    map.put(_m, "JARO:20261218", "Microcurves Trading Private Limited@618686.0@429.22@618686.0@429.75|NK Securities Research Private Limited@228831.0@430.12@228831.0@430.35|Junomoneta Finsol Private Limited@285749.0@430.17@286247.0@430.37")
     map.put(_m, "JINDRILL:20261130", "Microcurves Trading Private Limited@306898.0@556.56@306898.0@557.0|Elixir Wealth Management Private Limited@186865.0@559.56@186865.0@561.23|Musigma Securities@203352.0@556.56@203352.0@556.73|Junomoneta Finsol Private Limited@283321.0@556.49@281768.0@556.84|QE Securities LLP@347227.0@551.86@344620.0@558.02")
     map.put(_m, "JISLJALEQS:20261126", "Microcurves Trading Private Limited@4227296.0@27.96@4227296.0@27.97|Junomoneta Finsol Private Limited@4067741.0@27.85@4078044.0@27.87")
+    map.put(_m, "JSLL:20261123", "Microcurves Trading Private Limited@1160939.0@328.7@1160939.0@328.87|Junomoneta Finsol Private Limited@741165.0@328.52@741388.0@328.7|QE Securities LLP@875156.0@327.73@857062.0@328.69")
+    map.put(_m, "JWL:20261125", "QE Securities LLP@2117125.0@209.91@2149572.0@208.56")
     true
 
 load_5() =>
-    map.put(_m, "JSLL:20261123", "Microcurves Trading Private Limited@1160939.0@328.7@1160939.0@328.87|Junomoneta Finsol Private Limited@741165.0@328.52@741388.0@328.7|QE Securities LLP@875156.0@327.73@857062.0@328.69")
-    map.put(_m, "JWL:20261125", "QE Securities LLP@2117125.0@209.91@2149572.0@208.56")
     map.put(_m, "JWL:20261126", "Microcurves Trading Private Limited@3520852.0@235.37@3519382.0@235.44|HRTI Private Limited@2198863.0@235.09@2256433.0@235.11|Jump Trading Financial India Private Limited@3020209.0@234.39@2938691.0@234.17|QE Securities LLP@4478721.0@234.56@4464252.0@234.53")
     map.put(_m, "KAYNES:20261203", "Graviton Research Capital LLP@508223.0@2854.9@506153.0@2863.52")
     map.put(_m, "KAYNES:20261204", "Graviton Research Capital LLP@483291.0@2778.82@487142.0@2785.29")
@@ -161,6 +159,7 @@ load_5() =>
     map.put(_m, "KOPRAN:20261125", "Microcurves Trading Private Limited@290964.0@291.58@290964.0@291.54|Junomoneta Finsol Private Limited@550824.0@290.27@550671.0@290.4|QE Securities LLP@513989.0@289.94@514277.0@289.85")
     map.put(_m, "KPITTECH:20261207", "Graviton Research Capital LLP@1421057.0@542.38@1424492.0@543.08")
     map.put(_m, "KPITTECH:20261209", "Graviton Research Capital LLP@1468814.0@581.24@1471908.0@581.67")
+    map.put(_m, "KRSNAA:20261218", "Microcurves Trading Private Limited@602683.0@580.54@602683.0@581.03|Elixir Wealth Management Private Limited@175138.0@585.57@175138.0@585.7|NK Securities Research Private Limited@308349.0@581.9@308349.0@582.2|Junomoneta Finsol Private Limited@288519.0@580.87@286786.0@581.36|QE Securities LLP@196758.0@580.21@198942.0@580.35")
     map.put(_m, "KSHINTL:20261204", "QE Securities LLP@348405.0@1138.07@354520.0@1132.85")
     map.put(_m, "LALBABA:20261217", "Microcurves Trading Private Limited@953482.0@544.77@953482.0@545.28")
     map.put(_m, "LAXMIDENTL:20261209", "NK Securities Research Private Limited@322928.0@209.08@322928.0@209.23")
@@ -174,10 +173,11 @@ load_5() =>
     map.put(_m, "MOMSBELIEF:20261203", "HRTI Private Limited@128437.0@311.56@122509.0@310.71|Junomoneta Finsol Private Limited@117768.0@315.4@118386.0@315.78")
     map.put(_m, "MOSCHIP:20261202", "QE Securities LLP@1387884.0@180.81@1457665.0@181.66")
     map.put(_m, "MUFIN:20261210", "Share India Securities Limited@1519340.0@134.52@1520600.0@134.09")
-    map.put(_m, "MVELECTRO:20261118", "HRTI Private Limited@170458.0@807.44@177293.0@822.53|QE Securities LLP@207406.0@814.59@208720.0@816.07")
+    map.put(_m, "NARMADA:20261218", "Microcurves Trading Private Limited@450082.0@9.31@450082.0@9.36|QE Securities LLP@384754.0@9.55@384754.0@9.36")
     map.put(_m, "NELCAST:20261209", "Microcurves Trading Private Limited@492579.0@193.51@492579.0@193.65|HRTI Private Limited@725546.0@190.03@735689.0@190.2|Junomoneta Finsol Private Limited@512849.0@192.05@532394.0@192.25|QE Securities LLP@498231.0@189.81@516287.0@190.65")
     map.put(_m, "NELCAST:20261214", "Microcurves Trading Private Limited@558463.0@203.07@558463.0@203.22|HRTI Private Limited@627520.0@201.1@687807.0@201.49|Junomoneta Finsol Private Limited@680192.0@202.25@679006.0@202.38")
     map.put(_m, "NELCAST:20261215", "HRTI Private Limited@592523.0@206.61@597908.0@207.66|QE Securities LLP@509610.0@205.69@508790.0@207.85")
+    map.put(_m, "NFL:20261218", "Microcurves Trading Private Limited@3055850.0@67.13@3055850.0@67.17")
     map.put(_m, "NIITLTD:20261209", "Microcurves Trading Private Limited@955123.0@78.47@955123.0@78.55|NK Securities Research Private Limited@738753.0@78.81@738753.0@78.85|Junomoneta Finsol Private Limited@806486.0@78.36@805198.0@78.42")
     true
 
@@ -188,6 +188,7 @@ load_6() =>
     map.put(_m, "OLAELEC:20261209", "Jump Trading Financial India Private Limited@27895114.0@33.34@27895114.0@33.24")
     map.put(_m, "ORIENTELEC:20261217", "Microcurves Trading Private Limited@1739192.0@194.14@1739192.0@194.32|Elixir Wealth Management Private Limited@1542551.0@194.93@1473486.0@195.45|NK Securities Research Private Limited@1446963.0@194.29@1446963.0@194.36|Junomoneta Finsol Private Limited@1316096.0@193.88@1314626.0@193.96|QE Securities LLP@1258089.0@193.09@1266593.0@192.45")
     map.put(_m, "PARAGMILK:20261207", "QE Securities LLP@813244.0@380.83@819810.0@379.93")
+    map.put(_m, "PARAGMILK:20261218", "Microcurves Trading Private Limited@662650.0@390.43@662650.0@390.67")
     map.put(_m, "PARAS:20261204", "Microcurves Trading Private Limited@962574.0@1571.69@962574.0@1572.46|HRTI Private Limited@434210.0@1557.42@431427.0@1557.18|Jump Trading Financial India Private Limited@519000.0@1561.71@519000.0@1567.07|QE Securities LLP@774559.0@1556.88@772959.0@1561.05")
     map.put(_m, "PATANJALI:20261217", "Graviton Research Capital LLP@8418831.0@312.01@8511204.0@312.17")
     map.put(_m, "PCJEWELLER:20261207", "Jump Trading Financial India Private Limited@76393546.0@15.6@76393731.0@15.59")
@@ -195,6 +196,7 @@ load_6() =>
     map.put(_m, "PCJEWELLER:20261211", "Jump Trading Financial India Private Limited@72564841.0@14.29@71390328.0@14.3")
     map.put(_m, "PIIND:20261211", "Graviton Research Capital LLP@921552.0@1437.23@951859.0@1442.14")
     map.put(_m, "PRAJIND:20261127", "Microcurves Trading Private Limited@962429.0@254.5@962429.0@254.82|QE Securities LLP@1207911.0@249.98@1250288.0@250.49")
+    map.put(_m, "PREMIERENE:20261218", "Graviton Research Capital LLP@3082377.0@714.65@3113487.0@715.34")
     map.put(_m, "QUADFUTURE:20261209", "Microcurves Trading Private Limited@586688.0@464.77@586688.0@465.19|Jump Trading Financial India Private Limited@365220.0@463.35@365220.0@463.36|NK Securities Research Private Limited@202892.0@463.3@202892.0@463.69|Junomoneta Finsol Private Limited@384449.0@462.05@386044.0@462.39")
     map.put(_m, "QUICKHEAL:20261204", "Microcurves Trading Private Limited@338143.0@168.08@338143.0@168.19|HRTI Private Limited@289112.0@168.5@295936.0@168.52|NK Securities Research Private Limited@343243.0@167.09@343243.0@167.18|Junomoneta Finsol Private Limited@301989.0@168.44@300306.0@168.58|QE Securities LLP@425914.0@167.94@437414.0@167.86")
     map.put(_m, "QUICKHEAL:20261208", "Microcurves Trading Private Limited@1480754.0@184.92@1480754.0@184.98|HRTI Private Limited@655661.0@182.68@650832.0@182.48|NK Securities Research Private Limited@638918.0@185.85@639430.0@185.98|Junomoneta Finsol Private Limited@875558.0@184.47@873653.0@184.47|QE Securities LLP@934996.0@183.66@938755.0@182.74")
@@ -205,16 +207,17 @@ load_6() =>
     map.put(_m, "QUICKHEAL:20261215", "Microcurves Trading Private Limited@365924.0@272.13@365924.0@272.34|HRTI Private Limited@1276430.0@270.7@1337512.0@270.43|Junomoneta Finsol Private Limited@396524.0@271.44@398062.0@271.43|QE Securities LLP@329393.0@270.63@329521.0@270.3")
     map.put(_m, "QUICKHEAL:20261216", "Microcurves Trading Private Limited@1270243.0@287.12@1270243.0@287.22|Elixir Wealth Management Private Limited@615393.0@286.0@615393.0@286.28|HRTI Private Limited@1932331.0@287.17@1959526.0@287.46|NK Securities Research Private Limited@608141.0@289.43@608141.0@289.56|Junomoneta Finsol Private Limited@890637.0@287.89@894068.0@288.03|QE Securities LLP@778263.0@286.71@777249.0@286.75")
     map.put(_m, "QUICKHEAL:20261217", "D3 Stock Vision LLP@359723.0@317.05@337695.0@316.97")
+    map.put(_m, "QUICKHEAL:20261218", "D3 Stock Vision LLP@281299.0@302.63@194860.0@302.67|HRTI Private Limited@427337.0@313.0@282700.0@318.43|QE Securities LLP@290525.0@313.69@257064.0@317.99")
     map.put(_m, "RATNAVEER:20261127", "HRTI Private Limited@470540.0@412.71@428321.0@414.39|QE Securities LLP@516526.0@415.67@550340.0@412.2")
     map.put(_m, "RATNAVEER:20261201", "Microcurves Trading Private Limited@1047981.0@438.61@1047981.0@438.96|HRTI Private Limited@525796.0@437.23@528576.0@436.86|Junomoneta Finsol Private Limited@434977.0@435.47@428888.0@436.3|QE Securities LLP@871631.0@433.67@874791.0@434.02")
     map.put(_m, "RAYMONDLSL:20261217", "Microcurves Trading Private Limited@396621.0@649.15@396621.0@649.48")
     map.put(_m, "RICOAUTO:20261215", "Microcurves Trading Private Limited@2611104.0@97.78@2611104.0@97.85|Elixir Wealth Management Private Limited@822017.0@97.93@822017.0@98.01|NK Securities Research Private Limited@1431611.0@97.38@1431611.0@97.43|Junomoneta Finsol Private Limited@1792708.0@97.37@1792708.0@97.45|QE Securities LLP@1052796.0@97.04@1069700.0@97.32")
-    map.put(_m, "RICOAUTO:20261216", "Microcurves Trading Private Limited@1555508.0@103.63@1555508.0@103.68|NK Securities Research Private Limited@1486209.0@103.73@1486209.0@103.78|Junomoneta Finsol Private Limited@1110259.0@103.48@1111696.0@103.58|QE Securities LLP@1977109.0@103.45@2028425.0@103.51")
-    map.put(_m, "ROTO:20261214", "Microcurves Trading Private Limited@2802021.0@83.44@2802021.0@83.54|NK Securities Research Private Limited@1223033.0@83.34@1223033.0@83.38|Junomoneta Finsol Private Limited@1817637.0@83.27@1817141.0@83.34|QE Securities LLP@990588.0@82.36@1041804.0@82.64")
-    map.put(_m, "SAKSOFT:20261204", "Microcurves Trading Private Limited@800029.0@135.92@800029.0@136.14")
     true
 
 load_7() =>
+    map.put(_m, "RICOAUTO:20261216", "Microcurves Trading Private Limited@1555508.0@103.63@1555508.0@103.68|NK Securities Research Private Limited@1486209.0@103.73@1486209.0@103.78|Junomoneta Finsol Private Limited@1110259.0@103.48@1111696.0@103.58|QE Securities LLP@1977109.0@103.45@2028425.0@103.51")
+    map.put(_m, "ROTO:20261214", "Microcurves Trading Private Limited@2802021.0@83.44@2802021.0@83.54|NK Securities Research Private Limited@1223033.0@83.34@1223033.0@83.38|Junomoneta Finsol Private Limited@1817637.0@83.27@1817141.0@83.34|QE Securities LLP@990588.0@82.36@1041804.0@82.64")
+    map.put(_m, "SAKSOFT:20261204", "Microcurves Trading Private Limited@800029.0@135.92@800029.0@136.14")
     map.put(_m, "SAKSOFT:20261207", "Microcurves Trading Private Limited@5897559.0@155.4@5897559.0@155.5|Elixir Wealth Management Private Limited@1536095.0@155.35@1536095.0@155.83|NK Securities Research Private Limited@1789847.0@154.57@1790002.0@154.63|Junomoneta Finsol Private Limited@2084890.0@155.4@2082371.0@155.49|QE Securities LLP@4228880.0@155.32@4206392.0@155.39")
     map.put(_m, "SAKSOFT:20261209", "Microcurves Trading Private Limited@3298433.0@165.26@3298433.0@165.41|Elixir Wealth Management Private Limited@1169423.0@168.46@1169423.0@168.63|HRTI Private Limited@1755382.0@161.55@1780075.0@161.58|NK Securities Research Private Limited@1324834.0@165.39@1324834.0@165.46|Junomoneta Finsol Private Limited@1565242.0@163.69@1568301.0@163.69|QE Securities LLP@2187954.0@162.94@2191917.0@162.49")
     map.put(_m, "SAKSOFT:20261210", "Microcurves Trading Private Limited@826694.0@171.4@826694.0@171.5|Elixir Wealth Management Private Limited@1077964.0@169.97@1077964.0@170.32|HRTI Private Limited@912262.0@168.96@985159.0@169.54")
@@ -233,24 +236,26 @@ load_7() =>
     map.put(_m, "SHALPAINTS:20261214", "HRTI Private Limited@1107108.0@140.49@1155676.0@140.82|QE Securities LLP@937832.0@140.64@949613.0@140.42")
     map.put(_m, "SHALPAINTS:20261216", "HRTI Private Limited@1341364.0@146.43@518376.0@145.35")
     map.put(_m, "SHALPAINTS:20261217", "HRTI Private Limited@333034.0@149.01@762877.0@149.13")
+    map.put(_m, "SHALPAINTS:20261218", "HRTI Private Limited@217323.0@150.61@871872.0@150.91")
     map.put(_m, "SHUKRAMED:20261130", "HRTI Private Limited@2579052.0@101.4@1642567.0@101.14|QE Securities LLP@2174050.0@101.43@2224307.0@101.3")
     map.put(_m, "SHUKRAMED:20261203", "HRTI Private Limited@1905195.0@83.31@3585922.0@83.29")
     map.put(_m, "SHUKRAMED:20261207", "QE Securities LLP@2781163.0@93.37@2840137.0@93.8")
+    map.put(_m, "SIGACHI:20261218", "Microcurves Trading Private Limited@5001019.0@30.13@5001019.0@30.12")
     map.put(_m, "SKMEGGPROD:20261203", "Microcurves Trading Private Limited@677779.0@246.07@677779.0@246.14|NK Securities Research Private Limited@425835.0@246.47@425835.0@246.68|Junomoneta Finsol Private Limited@523363.0@244.5@528207.0@244.66|QE Securities LLP@327806.0@242.87@328334.0@244.45")
     map.put(_m, "SMCGLOBAL:20261120", "QE Securities LLP@1011193.0@86.0@1062616.0@86.38")
     map.put(_m, "SOLARWORLD:20261127", "Microcurves Trading Private Limited@920529.0@115.0@920529.0@114.95|NK Securities Research Private Limited@570560.0@115.6@571134.0@115.66|Junomoneta Finsol Private Limited@544928.0@114.34@543739.0@114.48")
     map.put(_m, "SOLARWORLD:20261208", "Microcurves Trading Private Limited@769490.0@122.08@769490.0@122.15|Junomoneta Finsol Private Limited@808802.0@121.82@812866.0@121.86")
+    true
+
+load_8() =>
     map.put(_m, "SPAL:20261217", "Microcurves Trading Private Limited@658117.0@246.23@658117.0@246.44")
+    map.put(_m, "SPMLINFRA:20261218", "Microcurves Trading Private Limited@1032967.0@153.6@1032967.0@153.67|NK Securities Research Private Limited@458453.0@152.63@458453.0@152.79|Junomoneta Finsol Private Limited@502181.0@152.52@506814.0@152.58")
     map.put(_m, "SUBEXLTD:20261214", "Junomoneta Finsol Private Limited@2871072.0@21.8@2871072.0@21.81")
     map.put(_m, "SULA:20261207", "Microcurves Trading Private Limited@877525.0@146.14@877525.0@146.26|QE Securities LLP@737654.0@144.15@724174.0@145.26")
     map.put(_m, "SWIGGY:20261209", "Graviton Research Capital LLP@16522142.0@185.13@16612662.0@185.89")
     map.put(_m, "SWIGGY:20261211", "Graviton Research Capital LLP@23344407.0@208.37@23656030.0@208.12")
-    true
-
-load_8() =>
     map.put(_m, "SWIGGY:20261214", "Graviton Research Capital LLP@15380596.0@206.19@15483692.0@206.58")
     map.put(_m, "SWIGGY:20261215", "Graviton Research Capital LLP@18021720.0@212.21@18001117.0@212.37")
-    map.put(_m, "SYNCOMF:20261118", "QE Securities LLP@4901252.0@22.26@4994680.0@22.21")
     map.put(_m, "SYNCOMF:20261201", "HRTI Private Limited@5893909.0@26.72@4693469.0@26.89|Junomoneta Finsol Private Limited@5001754.0@27.18@5001754.0@27.22|QE Securities LLP@4610563.0@26.6@4937823.0@26.99")
     map.put(_m, "SYNCOMF:20261202", "QE Securities LLP@6041523.0@28.47@6138365.0@28.43")
     map.put(_m, "SYNCOMF:20261204", "Microcurves Trading Private Limited@6806943.0@29.33@6806943.0@29.35|HRTI Private Limited@5966174.0@29.04@5400549.0@28.9|QE Securities LLP@7238150.0@28.97@7434541.0@29.07")
@@ -265,7 +270,7 @@ load_8() =>
     map.put(_m, "UGROCAP:20261120", "Microcurves Trading Private Limited@3242148.0@81.91@3242148.0@82.02|NK Securities Research Private Limited@2750014.0@81.96@2750014.0@82.0|Junomoneta Finsol Private Limited@1892825.0@81.86@1900140.0@81.92|QE Securities LLP@3376316.0@82.01@3399158.0@82.1")
     map.put(_m, "UGROCAP:20261123", "Microcurves Trading Private Limited@1055807.0@82.66@1055807.0@82.7|HRTI Private Limited@1509626.0@82.44@1502116.0@82.58|QE Securities LLP@1608545.0@82.25@1646204.0@82.47")
     map.put(_m, "UNICHEMLAB:20261217", "Microcurves Trading Private Limited@425761.0@532.29@425761.0@532.96|NK Securities Research Private Limited@590037.0@526.14@590403.0@526.48")
-    map.put(_m, "V2RETAIL:20261118", "Microcurves Trading Private Limited@2695461.0@136.07@2695461.0@136.09|HRTI Private Limited@5374700.0@135.75@5792756.0@135.59|Junomoneta Finsol Private Limited@2576383.0@135.65@2604486.0@135.59|QE Securities LLP@5529149.0@135.18@5590167.0@135.74")
+    map.put(_m, "UNICHEMLAB:20261218", "Microcurves Trading Private Limited@634799.0@590.08@634799.0@590.49|Elixir Wealth Management Private Limited@418715.0@589.26@399320.0@592.79|Junomoneta Finsol Private Limited@396812.0@590.51@393009.0@590.61")
     map.put(_m, "V2RETAIL:20261119", "Microcurves Trading Private Limited@2171077.0@150.87@2171077.0@150.97|HRTI Private Limited@4643859.0@147.41@4253834.0@146.66|Junomoneta Finsol Private Limited@2106850.0@148.02@2103982.0@148.03|QE Securities LLP@4663305.0@146.22@4730028.0@146.08")
     map.put(_m, "V2RETAIL:20261120", "Microcurves Trading Private Limited@4019516.0@162.24@4019516.0@162.32|HRTI Private Limited@4627201.0@161.82@4840649.0@161.74|Junomoneta Finsol Private Limited@2581834.0@162.3@2598108.0@162.33|QE Securities LLP@5944515.0@162.41@6092959.0@161.82")
     map.put(_m, "V2RETAIL:20261126", "HRTI Private Limited@1976883.0@149.8@1947244.0@150.53|QE Securities LLP@1945706.0@151.24@2021365.0@150.42")
@@ -273,15 +278,14 @@ load_8() =>
     map.put(_m, "VASCONEQ:20261207", "Microcurves Trading Private Limited@7727654.0@34.45@7727654.0@34.5|NK Securities Research Private Limited@3960042.0@34.41@3960042.0@34.43|Share India Securities Limited@1344363.0@34.18@1344363.0@34.25")
     map.put(_m, "VEEGALAND:20261201", "Microcurves Trading Private Limited@319257.0@158.84@319257.0@158.95|Junomoneta Finsol Private Limited@328409.0@158.93@329713.0@158.98")
     map.put(_m, "VEEGALAND:20261202", "Microcurves Trading Private Limited@2781791.0@172.51@2781791.0@172.66|HRTI Private Limited@422979.0@171.49@434156.0@171.83|NK Securities Research Private Limited@1489424.0@174.36@1489424.0@174.45|Junomoneta Finsol Private Limited@1122037.0@172.45@1124775.0@172.52|QE Securities LLP@1785809.0@171.86@1784137.0@172.91|Share India Securities Limited@283042.0@172.83@283042.0@173.06")
+    true
+
+load_9() =>
     map.put(_m, "VEEGALAND:20261203", "QE Securities LLP@452577.0@163.1@440502.0@163.97")
     map.put(_m, "VEEGALAND:20261204", "HRTI Private Limited@297865.0@165.4@311339.0@165.58|QE Securities LLP@493623.0@165.19@510102.0@165.7")
     map.put(_m, "VIKRAMSOLR:20261208", "Microcurves Trading Private Limited@2634926.0@164.59@2634926.0@164.64|HRTI Private Limited@2580326.0@162.85@2179177.0@162.27|QE Securities LLP@3124190.0@161.65@3273282.0@161.97")
     map.put(_m, "WAAREERTL:20261127", "Microcurves Trading Private Limited@644965.0@781.31@645395.0@781.89|Junomoneta Finsol Private Limited@547031.0@776.22@545924.0@776.66|QE Securities LLP@756095.0@774.17@759232.0@768.77")
     map.put(_m, "XPROINDIA:20261217", "Microcurves Trading Private Limited@136687.0@1378.94@136687.0@1380.2")
-    true
-
-load_9() =>
-    map.put(_m, "YATRA:20261118", "HRTI Private Limited@783713.0@93.58@802047.0@93.76|QE Securities LLP@1518516.0@93.6@1496533.0@93.82")
     map.put(_m, "YATRA:20261119", "QE Securities LLP@886518.0@90.48@918002.0@90.68")
     map.put(_m, "YATRA:20261215", "HRTI Private Limited@1035991.0@102.5@1046234.0@102.52|QE Securities LLP@794186.0@102.36@789437.0@102.53")
     true
