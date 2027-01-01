@@ -1262,3 +1262,10 @@
 2027-01-01 20:58:50,306 [INFO] Added 44 new row(s) this run.
 2027-01-01 20:58:50,306 [INFO] === Delivery data fetch finished ===
 
+2027-01-01 22:23:59,254 [INFO] === Delivery data fetch started (2027-01-02T03:53:59.254766+05:30) ===
+2027-01-01 22:23:59,362 [INFO] Found 4 new symbol(s) needing full backfill: ['NECCLTD', 'WCART-RE', 'YAAP', 'YOGIRAJ']
+2027-01-01 22:23:59,568 [INFO] Backfill (new symbols): fetching 1 weekday(s) from 2027-01-01 to 2027-01-02 for 4 symbol(s)
+2027-01-01 22:24:00,538 [INFO] Incremental (all tracked symbols): fetching 0 weekday(s) from 2027-01-02 to 2027-01-02 for 26 symbol(s)
+2027-01-01 22:24:00,538 [INFO] Nothing new fetched this run.
+2027-01-01 22:24:00,538 [INFO] === Delivery data fetch finished ===
+
