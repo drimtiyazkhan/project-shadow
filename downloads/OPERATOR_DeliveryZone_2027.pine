@@ -1,0 +1,203 @@
+//@version=5
+indicator("Project Shadow - Operator Activity + Delivery Zone 2027", overlay=true, max_labels_count=500)
+
+// ---------------------------------------------------------------------------
+// © 2026 Project Shadow (project-shadow.in). All rights reserved.
+// This indicator is provided for personal use. Redistribution, resale, or
+// repackaging of this script, in whole or in part, is not permitted.
+// ---------------------------------------------------------------------------
+
+// 20270101 to 20270101 | 10 symbols | 10 HFT entries
+// J=Jump Trading, Q=QE Securities, N=Junomoneta, K=NK Securities, H=HRTI, G=Graviton, S=Share India, E=Elixir Wealth, D=D3 Stock Vision, M=Goldmine Stocks, C=Microcurves, MS=Musigma Securities
+// Delivery zones: 1 trading days
+// Total data: 257 / 78,000 chars
+
+// -- Bulk Deal Data --------------------------------------------------------
+var string D1="ADROITIND:20270101:C|K|N|Q,BAJAJHCARE:20270101:H,BAJEL:20270101:C|E|K|N|Q,CUPID:20270101:H|J,JSLL:20270101:C|H|K|N|Q,KALAMANDIR:20270101:C|H|J|K|N|Q,ONEPOINT:20270101:H,PATANJALI:20270101:G,UJINPHARMA:20270101:C|E|H|J|K|N|Q|S,WAAREERTL:20270101:C|Q"
+
+// -- Delivery Zone Date Index ------------------------------------------------
+var string DEL_DATES="20270101"
+
+// -- Delivery Tier Data (base-36 encoded streak start/end indices) -----------
+// Each tier is split into safely-sized chunks, same as the bulk deal data —
+// a tier with many qualifying symbols (especially the loosest Tier 1) can
+// easily exceed Pine's ~4096-char string literal limit as one string.
+
+var string GH = "Operator Style"
+col_arrow  = input.color(#00E676, "Arrow color",           group=GH)
+col_glow   = input.color(color.new(#00E676, 85), "Candle glow", group=GH)
+col_bg     = input.color(color.new(#001a0a, 15), "Label bg",    group=GH)
+show_glow  = input.bool(true,  "Show candle glow",         group=GH)
+show_tip   = input.bool(true,  "Show names in tooltip",    group=GH)
+arr_off    = input.float(0.4,  "Arrow gap (%)", minval=0.05, maxval=5.0, step=0.05, group=GH)
+
+var string GD = "Delivery % Streak"
+del_show     = input.bool(true, "Show Delivery Streak Highlight", group=GD)
+del_show_lbl = input.bool(true, "Mark streak start with label",   group=GD)
+del_t1_on  = input.bool(true, "Tier 1 (1.20x — Mild)", group=GD)
+del_t1_col = input.color(color.new(#FFE08A, 80), "Tier 1 Color", group=GD)
+del_t2_on  = input.bool(true, "Tier 2 (1.25x — Moderate)", group=GD)
+del_t2_col = input.color(color.new(#FFA033, 80), "Tier 2 Color", group=GD)
+del_t3_on  = input.bool(true, "Tier 3 (1.30x — Strong)", group=GD)
+del_t3_col = input.color(color.new(#D6361B, 80), "Tier 3 Color", group=GD)
+del_t4_on  = input.bool(true, "Tier 4 (1.35x — Very Strong)", group=GD)
+del_t4_col = input.color(color.new(#A8231A, 80), "Tier 4 Color", group=GD)
+del_t5_on  = input.bool(true, "Tier 5 (1.40x — Extreme)", group=GD)
+del_t5_col = input.color(color.new(#6B0F0F, 80), "Tier 5 Color", group=GD)
+
+var map<string,string> _m = map.new<string,string>()
+var map<string,string> _dm1 = map.new<string,string>()
+var map<string,string> _dm2 = map.new<string,string>()
+var map<string,string> _dm3 = map.new<string,string>()
+var map<string,string> _dm4 = map.new<string,string>()
+var map<string,string> _dm5 = map.new<string,string>()
+
+f_load(raw) =>
+    string[] rws = str.split(raw, ",")
+    for i = 0 to array.size(rws) - 1
+        string r = array.get(rws, i)
+        int a = str.pos(r, ":")
+        if not na(a)
+            string sym_  = str.substring(r, 0, a)
+            string rest_ = str.substring(r, a + 1)
+            int b = str.pos(rest_, ":")
+            if not na(b)
+                string dt_ = str.substring(rest_, 0, b)
+                string cd_ = str.substring(rest_, b + 1)
+                map.put(_m, sym_ + ":" + dt_, cd_)
+    true
+
+load_a() =>
+    f_load(D1)
+    true
+
+var _la = load_a()
+
+f_load_tier(raw, m) =>
+    string[] parts = str.split(raw, ",")
+    for i = 0 to array.size(parts) - 1
+        string p_ = array.get(parts, i)
+        int a_ = str.pos(p_, ":")
+        if not na(a_)
+            map.put(m, str.substring(p_, 0, a_), str.substring(p_, a_ + 1))
+    true
+
+f_b36(s) =>
+    string chars = "0123456789abcdefghijklmnopqrstuvwxyz"
+    int acc = 0
+    for i = 0 to str.length(s) - 1
+        acc := acc * 36 + str.pos(chars, str.substring(s, i, i + 1))
+    acc
+
+var string[] DEL_DATE_ARR = str.split(DEL_DATES, ",")
+
+sym = str.upper(syminfo.ticker)
+bdt = str.format_time(time, "yyyyMMdd", "Asia/Kolkata")
+v   = map.get(_m, sym + ":" + bdt)
+bc  = na(v) ? 0 : array.size(str.split(v, "|"))
+bn  = na(v) ? "" : v
+
+del_idx = array.indexof(DEL_DATE_ARR, bdt)
+
+f_get_range(rangestr, idx) =>
+    int rst = na
+    int ren = na
+    if not na(rangestr) and idx >= 0
+        string[] rs = str.split(rangestr, "|")
+        for i = 0 to array.size(rs) - 1
+            string pr   = array.get(rs, i)
+            int dash    = str.pos(pr, "-")
+            if not na(dash)
+                int st = f_b36(str.substring(pr, 0, dash))
+                int en = f_b36(str.substring(pr, dash + 1))
+                if idx >= st and idx <= en
+                    rst := st
+                    ren := en
+    [rst, ren]
+
+del_v1 = map.get(_dm1, sym)
+del_v2 = map.get(_dm2, sym)
+del_v3 = map.get(_dm3, sym)
+del_v4 = map.get(_dm4, sym)
+del_v5 = map.get(_dm5, sym)
+
+[del_s1, del_e1] = f_get_range(del_v1, del_idx)
+[del_s2, del_e2] = f_get_range(del_v2, del_idx)
+[del_s3, del_e3] = f_get_range(del_v3, del_idx)
+[del_s4, del_e4] = f_get_range(del_v4, del_idx)
+[del_s5, del_e5] = f_get_range(del_v5, del_idx)
+
+del_hit1 = not na(del_s1)
+del_hit2 = not na(del_s2)
+del_hit3 = not na(del_s3)
+del_hit4 = not na(del_s4)
+del_hit5 = not na(del_s5)
+
+del_tier_num = del_hit5 and del_t5_on ? 5 : del_hit4 and del_t4_on ? 4 : del_hit3 and del_t3_on ? 3 : del_hit2 and del_t2_on ? 2 : del_hit1 and del_t1_on ? 1 : 0
+del_color    = del_tier_num==5?del_t5_col:del_tier_num==4?del_t4_col:del_tier_num==3?del_t3_col:del_tier_num==2?del_t2_col:del_tier_num==1?del_t1_col:na
+del_act_s    = del_tier_num==5?del_s5:del_tier_num==4?del_s4:del_tier_num==3?del_s3:del_tier_num==2?del_s2:del_tier_num==1?del_s1:na
+del_act_e    = del_tier_num==5?del_e5:del_tier_num==4?del_e4:del_tier_num==3?del_e3:del_tier_num==2?del_e2:del_tier_num==1?del_e1:na
+del_is_start = del_tier_num > 0 and del_idx == del_act_s
+
+bgcolor(del_show ? del_color : na, title="Delivery % Zone")
+
+f_fmt_d(d8) =>
+    str.substring(d8,0,4)+"-"+str.substring(d8,4,6)+"-"+str.substring(d8,6,8)
+
+if del_show and del_show_lbl and del_is_start
+    string ds_ = f_fmt_d(array.get(DEL_DATE_ARR, del_act_s))
+    string de_ = f_fmt_d(array.get(DEL_DATE_ARR, del_act_e))
+    string dm_ = str.tostring(1.15 + del_tier_num * 0.05, "#.00")
+    string dt_ = "DELIVERY % STREAK\nStock: "+sym+"\nTier: "+str.tostring(del_tier_num)+" of 5 ("+dm_+"x baseline)\nStreak: "+ds_+" to "+de_
+    label.new(x=bar_index, y=high*(1.0+arr_off/100.0), text="D"+str.tostring(del_tier_num), style=label.style_label_down, color=color.new(color.white,80), textcolor=color.black, size="tiny", tooltip=dt_, xloc=xloc.bar_index, yloc=yloc.price)
+
+alertcondition(del_tier_num > 0, title="Delivery % Streak", message="Delivery% streak on {{ticker}}")
+
+code_to_name(c) =>
+    c == "J" ? "Jump Trading" : c == "Q" ? "QE Securities" : c == "N" ? "Junomoneta" : c == "K" ? "NK Securities" : c == "H" ? "HRTI" : c == "G" ? "Graviton" : c == "S" ? "Share India" : c == "E" ? "Elixir Wealth" : c == "D" ? "D3 Stock Vision" : c == "M" ? "Goldmine Stocks" : c == "C" ? "Microcurves" : c == "MS" ? "Musigma Securities" : c
+
+xp(s) =>
+    string[] parts = str.split(s, "|")
+    string result = ""
+    for i = 0 to array.size(parts) - 1
+        result := result + code_to_name(array.get(parts, i)) + "\n"
+    result
+
+sz = bc <= 2 ? "tiny" : bc <= 4 ? "small" : bc <= 6 ? "normal" : bc <= 8 ? "large" : "huge"
+
+if bc > 0
+    y   = low * (1.0 - arr_off / 100.0)
+    tip = show_tip ? "OPERATOR ACTIVITY\nStock: " + sym + "\nDate: " + str.format_time(time, "yyyy-MM-dd", "Asia/Kolkata") + "\nAccounts: " + str.tostring(bc) + " of 12\n" + xp(bn) : "Operator: " + str.tostring(bc) + " accounts"
+    label.new(x=bar_index, y=y, text="▲" + str.tostring(bc), style=label.style_label_up, color=col_bg, textcolor=col_arrow, size=sz, tooltip=tip, xloc=xloc.bar_index, yloc=yloc.price)
+
+bgcolor(show_glow and bc > 0 ? col_glow : na, title="Operator activity glow")
+alertcondition(bc > 0, title="Operator Activity", message="Operator-linked activity on {{ticker}}")
+
+var string GE = "EMA Settings"
+ema1_on  = input.bool(true,  "EMA 1 On/Off", group=GE)
+ema1_len = input.int(20, "EMA 1 Period",  group=GE, minval=1)
+ema1_col = input.color(color.new(#2196F3, 0), "EMA 1 Color", group=GE)
+
+ema2_on  = input.bool(true,  "EMA 2 On/Off", group=GE)
+ema2_len = input.int(50, "EMA 2 Period",  group=GE, minval=1)
+ema2_col = input.color(color.new(#FF9800, 0), "EMA 2 Color", group=GE)
+
+ema3_on  = input.bool(true,  "EMA 3 On/Off", group=GE)
+ema3_len = input.int(200, "EMA 3 Period",  group=GE, minval=1)
+ema3_col = input.color(color.new(#F44336, 0), "EMA 3 Color", group=GE)
+
+ema4_on  = input.bool(false,  "EMA 4 On/Off", group=GE)
+ema4_len = input.int(100, "EMA 4 Period",  group=GE, minval=1)
+ema4_col = input.color(color.new(#9C27B0, 0), "EMA 4 Color", group=GE)
+
+ema5_on  = input.bool(false,  "EMA 5 On/Off", group=GE)
+ema5_len = input.int(21, "EMA 5 Period",  group=GE, minval=1)
+ema5_col = input.color(color.new(#00BCD4, 0), "EMA 5 Color", group=GE)
+
+ema_src = input.source(close, "EMA Source", group=GE)
+
+plot(ema1_on ? ta.ema(ema_src, ema1_len) : na, title="EMA 1", color=ema1_col, linewidth=1)
+plot(ema2_on ? ta.ema(ema_src, ema2_len) : na, title="EMA 2", color=ema2_col, linewidth=1)
+plot(ema3_on ? ta.ema(ema_src, ema3_len) : na, title="EMA 3", color=ema3_col, linewidth=2)
+plot(ema4_on ? ta.ema(ema_src, ema4_len) : na, title="EMA 4", color=ema4_col, linewidth=1)
+plot(ema5_on ? ta.ema(ema_src, ema5_len) : na, title="EMA 5", color=ema5_col, linewidth=1)
