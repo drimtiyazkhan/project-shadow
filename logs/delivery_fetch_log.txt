@@ -1254,3 +1254,11 @@
 2026-12-31 22:06:11,702 [INFO] Nothing new fetched this run.
 2026-12-31 22:06:11,702 [INFO] === Delivery data fetch finished ===
 
+2027-01-01 20:58:48,853 [INFO] === Delivery data fetch started (2027-01-02T02:28:48.853538+05:30) ===
+2027-01-01 20:58:49,001 [INFO] Found 26 new symbol(s) needing full backfill: ['ADROITIND', 'AONESTEELS', 'BAJAJHCARE', 'BAJEL', 'BLUESTONE', 'CUPID', 'FISCHER', 'HUBTOWN', 'JSLL', 'JYOTIRES', 'KALAMANDIR', 'MARKOLINES', 'MCLOUD', 'NECCLTD', 'ONEPOINT', 'PAISALO', 'PATANJALI', 'RKEC', 'SHREEJISPG', 'STYLEBAAZA', 'TECHNOCRAF', 'UJINPHARMA', 'WAAREERTL', 'WCART-RE', 'YAAP', 'YOGIRAJ']
+2027-01-01 20:58:49,125 [INFO] Backfill (new symbols): fetching 1 weekday(s) from 2027-01-01 to 2027-01-02 for 26 symbol(s)
+2027-01-01 20:58:49,776 [INFO] Incremental (all tracked symbols): fetching 1 weekday(s) from 2027-01-01 to 2027-01-02 for 26 symbol(s)
+2027-01-01 20:58:50,306 [INFO] Saved 22 total rows to /home/runner/work/project-shadow-automation/project-shadow-automation/site/data/delivery_2027.xlsx
+2027-01-01 20:58:50,306 [INFO] Added 44 new row(s) this run.
+2027-01-01 20:58:50,306 [INFO] === Delivery data fetch finished ===
+
